@@ -1,0 +1,21 @@
+{
+  "$schema": "https://railway.app/railway.schema.json",
+  "services": {
+    "controller-api": {
+      "rootDirectory": "controller-api",
+      "builder": "NIXPACKS"
+    },
+    "engine-python": {
+      "rootDirectory": "engine-python",
+      "builder": "NIXPACKS"
+    },
+    "engine-rust": {
+      "rootDirectory": "engine-rust",
+      "builder": "NIXPACKS"
+    },
+    "engine-ts": {
+      "rootDirectory": "engine-ts",
+      "builder": "NIXPACKS"
+    }
+  }
+}

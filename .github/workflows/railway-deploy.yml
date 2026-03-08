@@ -1,0 +1,36 @@
+name: Deploy to Railway
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'controller-api/**'
+      - 'engine-python/**'
+      - 'engine-rust/**'
+      - 'engine-ts/**'
+      - 'railway.json'
+
+jobs:
+  deploy-controller:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Deploy Controller
+        uses: bervProject/railway-deploy@main
+        with:
+          railway_token: ${{ secrets.RAILWAY_TOKEN }}
+          service: controller-api
+
+  deploy-engines:
+    runs-on: ubuntu-latest
+    needs: deploy-controller
+    strategy:
+      matrix:
+        service: [engine-python, engine-rust, engine-ts]
+    steps:
+      - uses: actions/checkout@v3
+      - name: Deploy Engine
+        uses: bervProject/railway-deploy@main
+        with:
+          railway_token: ${{ secrets.RAILWAY_TOKEN }}
+          service: ${{ matrix.service }}
