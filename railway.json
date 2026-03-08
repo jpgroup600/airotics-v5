@@ -16,6 +16,10 @@
     "engine-ts": {
       "rootDirectory": "engine-ts",
       "builder": "NIXPACKS"
+    },
+    "dashboard": {
+      "rootDirectory": "dashboard",
+      "builder": "NIXPACKS"
     }
   }
 }
